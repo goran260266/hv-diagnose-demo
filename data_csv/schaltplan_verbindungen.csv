@@ -1,0 +1,4 @@
+plan_id;dtc_bezug;von_komponente;verbindung_typ;stecker_pin;zu_komponente;sollwert
+SP-HV-01;P0AA6;HV-Ladebuchse;HV-Leitung Plus/Minus;Stecker X12 (Pin 1 & 2);On-Board-Charger (OBC);Isolationswiderstand > 500 MOhm
+SP-HV-02;P0AA6;On-Board-Charger (OBC);HV-Zwischenkreis;Stecker X15 (Pin A/B);HV-Batterie-Verteilerbox (BDU);Isolationswiderstand > 500 MOhm
+SP-12V-01;U0111;12V-Bordbatterie;12V-Steuerleitung;Sicherung F18 -> Stecker B04 (Pin 3);BMS-Steuergerät (BECM);Spannung 12.0V - 14.4V

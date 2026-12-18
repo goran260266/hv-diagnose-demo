@@ -1,0 +1,3 @@
+tsb_id;dtc_code;betroffenes_baujahr;titel;inhalt_anweisung
+TSB-2025-014;P0AA6;2023-2025;Feuchtigkeitseintritt am HV-Ladeport-Stecker X12;Bei Fehler P0AA6 NICHT sofort die gesamte HV-Batterie tauschen! In 80% der Fälle dringt Feuchtigkeit in den Hochvolt-Stecker X12 (Ladebuchse zu OBC) ein. Zuerst Isolationswiderstand am Stecker X12 prüfen.
+TSB-2025-089;U0111;2023-2024;Korrosion am Massepunkt G204 des BMS;Prüfen Sie vor dem Austausch des BECM-Steuergeräts die 12V-Versorgung und den Massepunkt G204 unter dem Beifahrersitz.

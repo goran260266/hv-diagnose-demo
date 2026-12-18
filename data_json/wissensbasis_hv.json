@@ -1,0 +1,108 @@
+{
+  "dtc_fehlercodes": [
+    {
+      "dtc_code": "P0AA6",
+      "fahrzeug_plattform": "EV-Platform-Gen3",
+      "steuergeraet": "BMS (Batteriemanagementsystem)",
+      "beschreibung": "Isolationsfehler im Hochvoltsystem erkannt",
+      "schweregrad": "Kritisch"
+    },
+    {
+      "dtc_code": "P0A7F",
+      "fahrzeug_plattform": "EV-Platform-Gen3",
+      "steuergeraet": "BMS (Batteriemanagementsystem)",
+      "beschreibung": "Alterung / Kapazitätsverlust Hochvolt-Batteriepack",
+      "schweregrad": "Warnung"
+    },
+    {
+      "dtc_code": "U0111",
+      "fahrzeug_plattform": "EV-Platform-Gen3",
+      "steuergeraet": "BMS (Batteriemanagementsystem)",
+      "beschreibung": "Kommunikationsverlust mit Batteriesteuergerät (BECM)",
+      "schweregrad": "Hoch"
+    }
+  ],
+  "tsb_bulletins": [
+    {
+      "tsb_id": "TSB-2025-014",
+      "dtc_code": "P0AA6",
+      "betroffenes_baujahr": "2023-2025",
+      "titel": "Feuchtigkeitseintritt am HV-Ladeport-Stecker X12",
+      "inhalt_anweisung": "Bei Fehler P0AA6 NICHT sofort die gesamte HV-Batterie tauschen! In 80% der Fälle dringt Feuchtigkeit in den Hochvolt-Stecker X12 (Ladebuchse zu OBC) ein. Zuerst Isolationswiderstand am Stecker X12 prüfen."
+    },
+    {
+      "tsb_id": "TSB-2025-089",
+      "dtc_code": "U0111",
+      "betroffenes_baujahr": "2023-2024",
+      "titel": "Korrosion am Massepunkt G204 des BMS",
+      "inhalt_anweisung": "Prüfen Sie vor dem Austausch des BECM-Steuergeräts die 12V-Versorgung und den Massepunkt G204 unter dem Beifahrersitz."
+    }
+  ],
+  "schaltplan_verbindungen": [
+    {
+      "plan_id": "SP-HV-01",
+      "dtc_bezug": "P0AA6",
+      "von_komponente": "HV-Ladebuchse",
+      "verbindung_typ": "HV-Leitung Plus/Minus",
+      "stecker_pin": "Stecker X12 (Pin 1 & 2)",
+      "zu_komponente": "On-Board-Charger (OBC)",
+      "sollwert": "Isolationswiderstand > 500 MOhm"
+    },
+    {
+      "plan_id": "SP-HV-02",
+      "dtc_bezug": "P0AA6",
+      "von_komponente": "On-Board-Charger (OBC)",
+      "verbindung_typ": "HV-Zwischenkreis",
+      "stecker_pin": "Stecker X15 (Pin A/B)",
+      "zu_komponente": "HV-Batterie-Verteilerbox (BDU)",
+      "sollwert": "Isolationswiderstand > 500 MOhm"
+    },
+    {
+      "plan_id": "SP-12V-01",
+      "dtc_bezug": "U0111",
+      "von_komponente": "12V-Bordbatterie",
+      "verbindung_typ": "12V-Steuerleitung",
+      "stecker_pin": "Sicherung F18 -> Stecker B04 (Pin 3)",
+      "zu_komponente": "BMS-Steuergerät (BECM)",
+      "sollwert": "Spannung 12.0V - 14.4V"
+    }
+  ],
+  "reparatur_historie_und_handbuch": [
+    {
+      "dok_id": "HB-HV-01",
+      "dtc_bezug": "P0AA6",
+      "typ": "Handbuch",
+      "bezug_bauteil": "Stecker X12",
+      "pruefschritt_oder_fall": "HV-System spannungsfrei schalten (5 Sicherheitsregeln). Stecker X12 abziehen und Isolationsmessgerät mit 500V Prüfspannung an Pin 1 gegen Fahrzeugmasse anlegen.",
+      "messwert_ergebnis": "Sollwert: > 500 MOhm. Istwert < 10 MOhm bedeutet Isolationsfehler in der Ladeleitung.",
+      "loesung_reparatur": "Dichtung am Stecker X12 erneuern und Leitungssatz LADE-HV-02 trocknen bzw. ersetzen."
+    },
+    {
+      "dok_id": "HB-HV-02",
+      "dtc_bezug": "P0AA6",
+      "typ": "Handbuch",
+      "bezug_bauteil": "Stecker X15",
+      "pruefschritt_oder_fall": "Falls Stecker X12 in Ordnung ist (> 500 MOhm), Stecker X15 an der BDU abziehen und Isolationswiderstand Richtung Batteriepack messen.",
+      "messwert_ergebnis": "Sollwert: > 500 MOhm. Istwert < 10 MOhm bedeutet interner Fehler in der HV-Batterie.",
+      "loesung_reparatur": "HV-Batterie ausbauen und Zellmodul-Überwachung prüfen."
+    },
+    {
+      "dok_id": "REP-9941",
+      "dtc_bezug": "P0AA6",
+      "typ": "Reparaturbericht",
+      "bezug_bauteil": "Stecker X12",
+      "pruefschritt_oder_fall": "Kunde beanstandet Abbruch beim DC-Laden, DTC P0AA6 aktiv. Nach Hochdruckreiniger-Wäsche Wasser im Stecker X12 gefunden. Messung ergab 2.4 MOhm.",
+      "messwert_ergebnis": "2.4 MOhm",
+      "loesung_reparatur": "Stecker X12 mit Druckluft getrocknet, neuen Dichtsatz verbaut. Nach Probefahrt 850 MOhm, Fehler behoben."
+    },
+    {
+      "dok_id": "HB-12V-01",
+      "dtc_bezug": "U0111",
+      "typ": "Handbuch",
+      "bezug_bauteil": "Massepunkt G204",
+      "pruefschritt_oder_fall": "Widerstandsmessung zwischen BMS-Gehäuse und Karosserie-Massepunkt G204 durchführen.",
+      "messwert_ergebnis": "Sollwert: < 0.1 Ohm.",
+      "loesung_reparatur": "Massepunkt reinigen und mit 15 Nm festziehen."
+    }
+  ]
+}

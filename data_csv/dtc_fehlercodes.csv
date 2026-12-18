@@ -1,0 +1,4 @@
+dtc_code;fahrzeug_plattform;steuergeraet;beschreibung;schweregrad
+P0AA6;EV-Platform-Gen3;BMS (Batteriemanagementsystem);Isolationsfehler im Hochvoltsystem erkannt;Kritisch
+P0A7F;EV-Platform-Gen3;BMS (Batteriemanagementsystem);Alterung / Kapazitätsverlust Hochvolt-Batteriepack;Warnung
+U0111;EV-Platform-Gen3;BMS (Batteriemanagementsystem);Kommunikationsverlust mit Batteriesteuergerät (BECM);Hoch

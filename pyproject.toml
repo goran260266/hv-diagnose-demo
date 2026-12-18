@@ -1,0 +1,56 @@
+[project]
+name = "hv-diagnose-demo"
+version = "0.1.0"
+description = "Automotive HV-Batterie Diagnose-Assistent mit Qdrant Hybrid RAG und LangGraph"
+readme = "README.md"
+authors = [
+    { name = "andrejeg1966", email = "goran.andrejevic@web.de" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastembed>=0.4.0",
+    "langchain>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-qdrant>=0.2.0",
+    "langgraph>=0.2.0",
+    "pandas>=2.2.0",
+    "pydantic>=2.9.0",
+    "python-dotenv>=1.0.1",
+    "qdrant-client>=1.12.0",
+    "streamlit>=1.68.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "mypy>=1.19.0",
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.15.0",
+]
+
+[project.scripts]
+
+
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13.0"]
+build-backend = "uv_build"
+
+
+[tool.pyright]
+extraPaths = ["src", "src/hv_diagnose_demo"]
+include = ["src", "tests"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "src/hv_diagnose_demo"]
+testpaths = ["tests"]
+
+[tool.mypy]
+mypy_path = "src:src/hv_diagnose_demo"
+
+[tool.ruff]
+src = ["src", "src/hv_diagnose_demo", "tests"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["hv_diagnose_demo"]
+
